@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neev Collection · Kurtis & Ethnic Wear in South Bopal, Ahmedabad</title>
+  <meta name="description" content="Neev Collection: kurtis, co-ord sets, 3 piece suits, designer dresses and custom stitching from ₹700 in South Bopal, Ahmedabad. Your Style, Our Passion.">
+  <meta property="og:title" content="Neev Collection · Your Style, Our Passion">
+  <meta property="og:description" content="Kurtis • Co-ords • Ethnic Wear • Custom Stitching from ₹700 · South Bopal, Ahmedabad">
+  <meta property="og:image" content="assets/img/looks/anarkali-model.jpg">
+  <meta name="theme-color" content="#7b1e3f">
+  <link rel="icon" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ClothingStore","name":"Neev Collection","slogan":"Your Style, Our Passion","telephone":"+91-8866788116","address":{"@type":"PostalAddress","streetAddress":"Shop No. 5, First Floor, Aaravi 156, Nr. Safal Parisar-1, B/h Sun South Street, South Bopal","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380057","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"12"},"sameAs":["https://www.instagram.com/neevcollection_/"]}
+  </script>
+</head>
+<body data-page="home">
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img src="assets/img/logo.jpg" alt="">
+      <div class="loader-word">Neev <em>Collection</em></div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="container hero-content">
+      <div>
+        <span class="eyebrow">Kurtis · Co-ords · Ethnic Wear · South Bopal</span>
+        <h1 class="h-xl" style="margin-top:1rem">
+          <span class="line"><span>Stitched for</span></span>
+          <span class="line"><span><span class="accent-gold">every</span> you.</span></span>
+        </h1>
+        <p class="lede">Outfits that reflect your personality. Comfort, style and simplicity for every moment, plus custom stitching made to your measure, from ₹700.</p>
+        <div class="hero-cta">
+          <a href="collection.html" class="btn btn-gold">Explore the collection <span class="dot">→</span></a>
+          <a href="stitching.html" class="btn btn-ghost" style="color:#fff">Custom stitching</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="stars">★★★★★</div>
+        <b>4.8</b><span style="opacity:.7"> / 5 on Google</span>
+        <p>“Very professional service, good collection and friendly staff”</p>
+        <hr>
+        <p><strong style="color:#fff">Shop No. 5, Aaravi 156</strong><br>South Bopal, Ahmedabad · 10 AM – 8:30 PM</p>
+      </aside>
+    </div>
+    <div class="scroll-hint"><i></i>Scroll</div>
+  </header>
+  <div data-ticker aria-hidden="true"></div>
+
+  <!-- ============ TRY THE LOOK ============ -->
+  <section class="sec" id="try">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">The lookbook</span>
+          <h2 class="h-lg" style="margin-top:.6rem">Try the <span class="accent">Look.</span></h2>
+        </div>
+        <p class="lede">Real outfits from our boutique and real customers we've stitched for. Tap the dots to see the details, then add a look to your bag.</p>
+      </div>
+    </div>
+    <div class="runway reveal" id="runway" aria-hidden="true"></div>
+    <div class="container">
+      <div class="look-shell reveal" id="look">
+        <div class="look-stage">
+          <div class="look-info"></div>
+          <div class="look-figure"><img src="assets/img/looks/anarkali-model.jpg" alt=""></div>
+          <div class="look-thumbs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PICK A STYLE ============ -->
+  <section class="sec" style="padding-top:2rem">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Shop by category</span>
+          <h2 class="h-lg" style="margin-top:.6rem">Pick a <span class="accent">Style.</span></h2>
+        </div>
+        <div style="display:flex;gap:.6rem">
+          <button class="round" data-fan-prev aria-label="Scroll left">←</button>
+          <button class="round" data-fan-next aria-label="Scroll right">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="fan-wrap reveal"><div class="fan" id="fan"></div></div>
+  </section>
+
+  <!-- ============ ON THE RAIL (3D) ============ -->
+  <section class="sec rail-sec" id="rail">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">The rack</span>
+          <h2 class="h-lg" style="margin-top:.6rem">Every kurti, <span class="accent">on the rail.</span></h2>
+        </div>
+        <div class="chips" id="railChips">
+          <button class="chip active" data-c="All">All pieces</button>
+          <button class="chip" data-c="Kurtis">Kurtis</button>
+          <button class="chip" data-c="Co-ord Sets">Co-ord Sets</button>
+          <button class="chip" data-c="3 Piece Suits">3 Piece Suits</button>
+          <button class="chip" data-c="Designer Dresses">Designer Dresses</button>
+        </div>
+      </div>
+      <div class="rail-stage reveal">
+        <canvas id="rail-canvas" aria-label="3D clothing rail. Drag to browse, tap a kurti to see it."></canvas>
+        <div class="rail-hint">← Drag the rail · Tap a kurti →</div>
+        <div class="rail-card" id="railCard" role="dialog" aria-label="Selected piece">
+          <button class="x" aria-label="Close">✕</button>
+          <div class="sw"></div>
+          <small></small>
+          <h4></h4>
+          <p style="font-size:.84rem;color:var(--muted);margin-top:.3rem">Prints and colours like this come in often. Ask us what's in stock in your size.</p>
+          <button class="btn btn-primary" data-rail-add>Add to bag</button>
+          <a class="btn btn-wa" data-rail-wa target="_blank" rel="noopener" style="margin-top:.5rem">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEEL THE DRAPE ============ -->
+  <section class="sec">
+    <div class="container drape">
+      <div class="drape-col reveal">
+        <img src="assets/img/looks/tailor-b.jpg" alt="Custom-stitched lehenga with jacket" loading="lazy">
+        <img src="assets/img/looks/blouse-a.jpg" alt="Custom olive blouse" loading="lazy">
+      </div>
+      <div class="drape-center reveal reveal-d1">
+        <h2 class="h-lg">Feel the <span class="accent">drape.</span></h2>
+        <div class="drape-media" id="drapeMedia"><span class="play">Neev Collection · South Bopal</span></div>
+        <a href="collection.html" class="pill-cta">Shop the Collection <i>→</i></a>
+      </div>
+      <div class="drape-col right reveal reveal-d2">
+        <img src="assets/img/looks/sale-a.jpg" alt="Navy buti kurti set" loading="lazy">
+        <img src="assets/img/looks/cust-a.jpg" alt="Mother and daughter custom dresses" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IN MOTION (reel strip) ============ -->
+  <section class="sec" style="padding-top:2rem">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Straight from the boutique</span>
+          <h2 class="h-lg" style="margin-top:.6rem">Neev, <span class="accent">in motion.</span></h2>
+        </div>
+        <a class="btn btn-ghost" href="https://www.instagram.com/neevcollection_/" target="_blank" rel="noopener">Follow @neevcollection_</a>
+      </div>
+    </div>
+    <div class="reels reveal" id="reels"></div>
+  </section>
+
+  <!-- ============ STORIES (dark 3D coverflow) ============ -->
+  <section class="sec motion">
+    <div class="motion-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Stories</span>
+          <h2 class="h-lg" style="margin-top:.6rem">Fresh from our <span class="accent">feed.</span></h2>
+        </div>
+        <p class="lede">Offers, new arrivals and festive drops. Tap the front card to open the post on Instagram.</p>
+      </div>
+      <div class="coverflow" id="coverflow"></div>
+      <div class="cf-controls">
+        <button class="round" data-cf-prev aria-label="Previous">←</button>
+        <button class="round" data-cf-next aria-label="Next">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THREE THREADS, ONE WEAVE ============ -->
+  <section class="sec" id="weave">
+    <div class="container">
+      <div class="weave-wrap">
+        <div class="weave-stage reveal">
+          <div class="weave-title">
+            <span class="eyebrow">Design your own</span>
+            <h2 class="h-lg" style="margin-top:.4rem">Three threads, <span class="accent">one weave.</span></h2>
+          </div>
+          <canvas id="weave-canvas" aria-hidden="true"></canvas>
+          <div class="weave-meta">
+            <ol>
+              <li><b>I</b>Choose your colour & print</li>
+              <li><b>II</b>Pick neck & sleeves</li>
+              <li><b>III</b>We stitch it to your fit</li>
+            </ol>
+            <div class="from"><small>Stitching from</small><b>₹700</b></div>
+          </div>
+        </div>
+        <div class="designer reveal reveal-d1" id="designer">
+          <h3>Design your <span class="accent">outfit</span></h3>
+          <div><label>Garment</label>
+            <div class="opts">
+              <button class="opt active" data-k="garment" data-v="Kurti">Kurti</button>
+              <button class="opt" data-k="garment" data-v="Blouse">Blouse</button>
+              <button class="opt" data-k="garment" data-v="Dress">Dress</button>
+              <button class="opt" data-k="garment" data-v="Suit Set">Suit Set</button>
+              <button class="opt" data-k="garment" data-v="Kids Outfit">Kids Outfit</button>
+            </div>
+          </div>
+          <div><label>Choose a fabric to weave it in</label><div class="swatches" id="swatches"></div></div>
+          <div><label>Neckline</label>
+            <div class="opts">
+              <button class="opt active" data-k="neck" data-v="Round">Round</button>
+              <button class="opt" data-k="neck" data-v="V">V-neck</button>
+              <button class="opt" data-k="neck" data-v="Square">Square</button>
+              <button class="opt" data-k="neck" data-v="Halter">Halter</button>
+              <button class="opt" data-k="neck" data-v="Collar">Collar</button>
+            </div>
+          </div>
+          <div><label>Sleeves</label>
+            <div class="opts">
+              <button class="opt" data-k="sleeve" data-v="Sleeveless">Sleeveless</button>
+              <button class="opt" data-k="sleeve" data-v="Short">Short</button>
+              <button class="opt active" data-k="sleeve" data-v="3/4th">3/4th</button>
+              <button class="opt" data-k="sleeve" data-v="Full">Full</button>
+              <button class="opt" data-k="sleeve" data-v="Puff">Puff</button>
+            </div>
+          </div>
+          <p id="designSummary" style="font-weight:700;color:var(--navy)"></p>
+          <div class="price-row">
+            <div><small>Stitching starts at</small><br><b>₹700</b></div>
+            <small style="text-align:right">Final price depends<br>on design & fabric</small>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+            <button class="btn btn-primary" data-design-add style="justify-content:center">Add to bag</button>
+            <button class="btn btn-wa" data-design-wa style="justify-content:center">Send design</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="sec" style="background:linear-gradient(#fff,#fdf2f6)">
+    <div class="container reviews">
+      <div class="reveal">
+        <span class="eyebrow">Loved in South Bopal</span>
+        <div class="rating-big" style="margin-top:1rem">4.8</div>
+        <div class="stars">★★★★★</div>
+        <p class="lede" style="margin-top:.6rem">Rated 4.8 from 12 Google reviews.</p>
+        <a class="btn btn-ghost" style="margin-top:1.2rem" href="https://share.google/JLtvxT6cemDbBlR8c" target="_blank" rel="noopener">Read & write reviews</a>
+      </div>
+      <div class="quote-stack" id="quotes"></div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section class="sec" style="padding-top:2rem">
+    <div class="container visit" data-visit></div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/fabric.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/scenes.js"></script>
+</body>
+</html>

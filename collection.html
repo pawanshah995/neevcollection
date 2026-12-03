@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collection · Kurtis, Co-ords, Suits & Dresses · Neev Collection</title>
+  <meta name="description" content="Browse kurtis, co-ord sets, 3 piece suits, designer dresses, kids wear and blouses at Neev Collection, South Bopal, Ahmedabad.">
+  <meta name="theme-color" content="#7b1e3f">
+  <link rel="icon" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body data-page="collection">
+
+  <header class="page-hero">
+    <canvas data-mini data-print="paisley" data-base="#0f6b4f" data-ink="#f3d27a" aria-hidden="true"></canvas>
+    <div class="container" style="position:relative">
+      <div class="crumbs"><a href="index.html">Home</a> / Collection</div>
+      <h1 class="h-xl">The <span class="accent">Collection.</span></h1>
+      <p class="lede" style="margin-top:1rem">Kurtis, co-ord sets, 3 piece suits and designer dresses, picked for comfort, style and simplicity. Add what you like to your bag and send it to us on WhatsApp. We'll confirm sizes, colours and price.</p>
+    </div>
+  </header>
+  <div data-ticker aria-hidden="true"></div>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Browse</span>
+          <h2 class="h-lg" style="margin-top:.6rem">Find your <span class="accent">fit.</span></h2>
+        </div>
+        <div class="chips" id="gridChips"></div>
+      </div>
+      <div class="grid-products" id="productGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec rail-sec" id="rail" style="padding-top:2rem">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">In 3D</span>
+          <h2 class="h-lg" style="margin-top:.6rem">Browse <span class="accent">the rack.</span></h2>
+        </div>
+        <div class="chips" id="railChips">
+          <button class="chip active" data-c="All">All pieces</button>
+          <button class="chip" data-c="Kurtis">Kurtis</button>
+          <button class="chip" data-c="Co-ord Sets">Co-ord Sets</button>
+          <button class="chip" data-c="3 Piece Suits">3 Piece Suits</button>
+          <button class="chip" data-c="Designer Dresses">Designer Dresses</button>
+        </div>
+      </div>
+      <div class="rail-stage reveal">
+        <canvas id="rail-canvas" aria-label="3D clothing rail. Drag to browse, tap a kurti to see it."></canvas>
+        <div class="rail-hint">← Drag the rail · Tap a kurti →</div>
+        <div class="rail-card" id="railCard" role="dialog" aria-label="Selected piece">
+          <button class="x" aria-label="Close">✕</button>
+          <div class="sw"></div>
+          <small></small>
+          <h4></h4>
+          <p style="font-size:.84rem;color:var(--muted);margin-top:.3rem">Prints and colours like this come in often. Ask us what's in stock in your size.</p>
+          <button class="btn btn-primary" data-rail-add>Add to bag</button>
+          <a class="btn btn-wa" data-rail-wa target="_blank" rel="noopener" style="margin-top:.5rem">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:2rem">
+    <div class="container">
+      <div class="price-banner reveal">
+        <div>
+          <span class="eyebrow" style="color:var(--gold-2)">How to buy</span>
+          <h2 class="h-lg" style="margin:.6rem 0 1rem">DM <span class="accent-gold">“NEEV”</span> or visit us.</h2>
+          <p style="color:rgba(255,255,255,.75);max-width:52ch">Our stock changes often, so the quickest way is to message us. Send your bag on WhatsApp, DM “NEEV” on Instagram, or drop by the boutique in South Bopal to try everything on.</p>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem">
+            <a class="btn btn-gold" href="https://www.instagram.com/neevcollection_/" target="_blank" rel="noopener">DM on Instagram</a>
+            <a class="btn btn-ghost" style="color:#fff" href="contact.html">Visit the boutique</a>
+          </div>
+        </div>
+        <div class="price-seal"><div>Open daily<b>10–8:30</b>South Bopal</div></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/fabric.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/scenes.js"></script>
+</body>
+</html>
