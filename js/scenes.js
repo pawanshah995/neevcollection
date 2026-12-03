@@ -216,7 +216,8 @@ function rail(canvas) {
   const key = new THREE.DirectionalLight("#fff6ea", 2.2); key.position.set(3, 5, 6); scene.add(key);
   const fill = new THREE.DirectionalLight("#ffd6e4", .8); fill.position.set(-5, 1, 3); scene.add(fill);
 
-  const items = D.rail;
+  const items = D.dresses;
+  const tl = new THREE.TextureLoader();
   const GAP = 2.15;
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, items.length * GAP + 6, 24),
     new THREE.MeshStandardMaterial({ color: "#c9a14a", metalness: 1, roughness: .25 }));
@@ -234,7 +235,11 @@ function rail(canvas) {
   const group = new THREE.Group(); scene.add(group);
 
   const garments = items.map((it, i) => {
-    const tex = fabricTexture(it.print, it.base, it.ink, { hem: .1, yoke: true }, 512, 640);
+    const tex = tl.load(`assets/fabrics/${it.body.file}.jpg`);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = THREE.MirroredRepeatWrapping;
+    tex.repeat.set(2 * 220 / it.body.pw, 2.95 * 220 / it.body.ph);
+    tex.anisotropy = 8;
     const mat = new THREE.MeshPhysicalMaterial({ map: tex, side: THREE.DoubleSide, roughness: .55, sheen: .8, sheenColor: new THREE.Color("#ffffff"), sheenRoughness: .5 });
     const pivot = new THREE.Group();
     const h = hangerMesh(hangerMat);
@@ -301,13 +306,11 @@ function rail(canvas) {
     const it = h.userData.item;
     h.userData.vel += .2;
     if (!card) return;
-    const sw = document.createElement("canvas"); sw.width = 600; sw.height = 140;
-    window.neevPaintFabric(sw, it.print, it.base, it.ink, { scale: 1.2 });
-    card.querySelector(".sw").style.background = `url(${sw.toDataURL()}) center/cover`;
+    card.querySelector(".sw").style.background = `url(assets/fabrics/${it.body.file}.jpg) center/cover`;
     card.querySelector("h4").textContent = it.name;
     card.querySelector("small").textContent = it.cat;
-    card.querySelector("[data-rail-add]").onclick = () => window.neevAddToBag({ name: `${it.name} ${it.cat === "Kurtis" ? "Kurti" : it.cat}`, cat: it.cat, color: it.base });
-    card.querySelector("[data-rail-wa]").href = window.neevWA(`Hi Neev Collection! I liked the ${it.name} (${it.cat}) on your website. Do you have something similar in stock?`);
+    card.querySelector("[data-rail-add]").onclick = () => window.neevAddToBag({ name: it.name, cat: it.cat, img: (window.neevStills || {})[it.id], color: it.bg });
+    card.querySelector("[data-rail-wa]").href = window.neevWA(`Hi Neev Collection! I liked the ${it.name} (${it.cat}) on your website. Is it available in my size?`);
     card.classList.add("show");
   }
   card?.querySelector(".x")?.addEventListener("click", () => card.classList.remove("show"));

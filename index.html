@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ClothingStore","name":"Neev Collection","slogan":"Your Style, Our Passion","telephone":"+91-8866788116","address":{"@type":"PostalAddress","streetAddress":"Shop No. 5, First Floor, Aaravi 156, Nr. Safal Parisar-1, B/h Sun South Street, South Bopal","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380057","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"12"},"sameAs":["https://www.instagram.com/neevcollection_/"]}
   </script>
@@ -65,7 +65,7 @@
           <span class="eyebrow">The lookbook</span>
           <h2 class="h-lg" style="margin-top:.6rem">Try the <span class="accent">Look.</span></h2>
         </div>
-        <p class="lede">Real outfits from our boutique and real customers we've stitched for. Tap the dots to see the details, then add a look to your bag.</p>
+        <p class="lede">Ten real outfits from our boutique, rebuilt in 3D with the actual fabric from our Instagram posts. Spin each one, then add it to your bag.</p>
       </div>
     </div>
     <div class="runway reveal" id="runway" aria-hidden="true"></div>
@@ -73,7 +73,7 @@
       <div class="look-shell reveal" id="look">
         <div class="look-stage">
           <div class="look-info"></div>
-          <div class="look-figure"><img src="assets/img/looks/anarkali-model.jpg" alt=""></div>
+          <div class="look-figure"><canvas id="studio-canvas" aria-label="3D dress viewer. Drag to spin."></canvas><span class="spin-hint">⟲ Drag to spin · real fabric from our Instagram</span></div>
           <div class="look-thumbs"></div>
         </div>
       </div>
@@ -121,7 +121,7 @@
           <div class="sw"></div>
           <small></small>
           <h4></h4>
-          <p style="font-size:.84rem;color:var(--muted);margin-top:.3rem">Prints and colours like this come in often. Ask us what's in stock in your size.</p>
+          <p style="font-size:.84rem;color:var(--muted);margin-top:.3rem">Real fabric from this outfit on our Instagram. Ask us about sizes and stock.</p>
           <button class="btn btn-primary" data-rail-add>Add to bag</button>
           <a class="btn btn-wa" data-rail-wa target="_blank" rel="noopener" style="margin-top:.5rem">Ask on WhatsApp</a>
         </div>
@@ -133,8 +133,8 @@
   <section class="sec">
     <div class="container drape">
       <div class="drape-col reveal">
-        <img src="assets/img/looks/tailor-b.jpg" alt="Custom-stitched lehenga with jacket" loading="lazy">
-        <img src="assets/img/looks/blouse-a.jpg" alt="Custom olive blouse" loading="lazy">
+        <div class="drape-tile" data-drape-still="lavender-floral"></div>
+        <div class="drape-tile" data-drape-still="navy-daisy"></div>
       </div>
       <div class="drape-center reveal reveal-d1">
         <h2 class="h-lg">Feel the <span class="accent">drape.</span></h2>
@@ -142,8 +142,8 @@
         <a href="collection.html" class="pill-cta">Shop the Collection <i>→</i></a>
       </div>
       <div class="drape-col right reveal reveal-d2">
-        <img src="assets/img/looks/sale-a.jpg" alt="Navy buti kurti set" loading="lazy">
-        <img src="assets/img/looks/cust-a.jpg" alt="Mother and daughter custom dresses" loading="lazy">
+        <div class="drape-tile" data-drape-still="blue-black"></div>
+        <div class="drape-tile" data-drape-still="pink-buti"></div>
       </div>
     </div>
   </section>
@@ -267,5 +267,6 @@
   <script src="js/fabric.js"></script>
   <script src="js/main.js"></script>
   <script type="module" src="js/scenes.js"></script>
+  <script type="module" src="js/garments.js"></script>
 </body>
 </html>

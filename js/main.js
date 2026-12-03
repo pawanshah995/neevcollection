@@ -8,6 +8,11 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const page = document.body.dataset.page || "home";
 
+  const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+  const still = (id, alt = "") => `<img data-still="${id}" src="${(window.neevStills || {})[id] || BLANK}" alt="${alt}">`;
+  const fillStills = () => { const st = window.neevStills || {}; $$("img[data-still]").forEach(i => { if (st[i.dataset.still] && i.src !== st[i.dataset.still]) i.src = st[i.dataset.still]; }); };
+  window.addEventListener("neev:stills", fillStills);
+  const dressById = Object.fromEntries((D.dresses || []).map(d => [d.id, d]));
   const waLink = (text) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`;
   window.neevWA = waLink;
 
@@ -251,43 +256,31 @@
      HOME PAGE MODULES
      ========================================================= */
 
-  /* ---- Try the Look ---- */
+  /* ---- Try the Look (3D dress viewer) ---- */
   const lookRoot = $("#look");
   if (lookRoot) {
-    const fig = $(".look-figure", lookRoot);
-    const img = $("img", fig);
     const info = $(".look-info", lookRoot);
     const thumbs = $(".look-thumbs", lookRoot);
+    const L = D.dresses;
     let idx = 0;
-    thumbs.innerHTML = D.looks.map((l, i) => `<button class="look-thumb" data-i="${i}" aria-label="${l.name}"><img src="${l.img}" alt="" loading="lazy"></button>`).join("");
+    thumbs.innerHTML = L.map((d, i) => `<button class="look-thumb" data-i="${i}" aria-label="${d.name}" style="background:${d.bg}">${still(d.id)}</button>`).join("");
     const show = (i) => {
-      idx = (i + D.looks.length) % D.looks.length;
-      const l = D.looks[idx];
-      fig.classList.add("swap");
-      setTimeout(() => {
-        img.src = l.img; img.alt = l.name;
-        $$(".hotspot", fig).forEach(h => h.remove());
-        l.hotspots.forEach(h => {
-          const b = document.createElement("button");
-          b.className = "hotspot";
-          b.style.left = h.x + "%"; b.style.top = h.y + "%";
-          b.innerHTML = `<span>${h.label}</span>`;
-          b.setAttribute("aria-label", h.label);
-          fig.append(b);
-        });
-        fig.classList.remove("swap");
-      }, 280);
+      idx = (i + L.length) % L.length;
+      const d = L[idx];
+      const go = () => window.neevViewer ? window.neevViewer.show(d) : setTimeout(go, 150);
+      go();
+      $(".look-figure", lookRoot).style.background = `radial-gradient(80% 70% at 50% 40%, #fff, ${d.bg})`;
       info.innerHTML = `
-        ${l.offer ? `<span class="offer-pill">${l.offer}</span><br>` : ""}
-        <span class="eyebrow">${l.cat}</span>
-        <h3>${l.name}</h3>
-        <p>${l.note}</p>
-        <div>${l.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        <span class="offer-pill">Flat 10% off</span><br>
+        <span class="eyebrow">${d.cat}</span>
+        <h3>${d.name}</h3>
+        <p>${d.note}</p>
+        <div>${d.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem">
           <button class="btn btn-primary" data-add>Add to bag ${icons.bag}</button>
-          <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(`Hi Neev Collection! I loved the "${l.name}". Is it available?`)}">Ask on WhatsApp</a>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(`Hi Neev Collection! I loved the "${d.name}". Is it available in my size?`)}">Ask on WhatsApp</a>
         </div>
-        <div class="look-nav"><button class="round" data-prev aria-label="Previous look">←</button><button class="round" data-next aria-label="Next look">→</button><span style="align-self:center;color:var(--muted);font-weight:700;font-size:.85rem;margin-left:.4rem">${String(idx + 1).padStart(2, "0")} / ${String(D.looks.length).padStart(2, "0")}</span></div>`;
+        <div class="look-nav"><button class="round" data-prev aria-label="Previous">←</button><button class="round" data-next aria-label="Next">→</button><span style="align-self:center;color:var(--muted);font-weight:700;font-size:.85rem;margin-left:.4rem">${String(idx + 1).padStart(2, "0")} / ${String(L.length).padStart(2, "0")} · drag to spin</span></div>`;
       $$(".look-thumb", thumbs).forEach((t, j) => t.classList.toggle("active", j === idx));
     };
     lookRoot.addEventListener("click", e => {
@@ -295,14 +288,8 @@
       if (t) show(+t.dataset.i);
       if (e.target.closest("[data-prev]")) show(idx - 1);
       if (e.target.closest("[data-next]")) show(idx + 1);
-      if (e.target.closest("[data-add]")) { const l = D.looks[idx]; neevAddToBag({ name: l.name, cat: l.cat, img: l.img }); }
+      if (e.target.closest("[data-add]")) { const d = L[idx]; neevAddToBag({ name: d.name, cat: d.cat, img: (window.neevStills || {})[d.id], color: d.bg }); }
     });
-    fig.addEventListener("pointermove", e => {
-      const r = fig.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      fig.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-    });
-    fig.addEventListener("pointerleave", () => fig.style.transform = "");
     show(0);
   }
 
@@ -310,10 +297,10 @@
   const fan = $("#fan");
   if (fan) {
     fan.innerHTML = D.categories.map(c => `
-      <a class="cat-card" style="--c:${c.color}" href="${c.name === "Custom Stitching" || c.name === "Blouses" ? "stitching.html" : "collection.html#" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">
+      <a class="cat-card" style="--c:${c.color}" href="${c.link ? c.link : c.name === "Custom Stitching" ? "stitching.html" : "collection.html#" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">
         <div class="shine"></div>
         <h3>${c.name.split(" ").join("<br>")}</h3>
-        <div class="photo"><img src="${c.img}" alt="${c.name}" loading="lazy"></div>
+        <div class="photo" style="background:#fff">${c.still ? still(c.still, c.name) : `<img src="${c.img}" alt="${c.name}" loading="lazy">`}</div>
         <span class="sub">${c.sub}</span><span class="go">→</span>
       </a>`).join("");
     // drag to scroll
@@ -382,23 +369,24 @@
   /* ---- Runway (Try the Look intro) ---- */
   const rw = $("#runway");
   if (rw) {
-    const figs = D.looks.map(l => `<figure><img src="${l.img}" alt="${l.name}" loading="lazy"></figure>`).join("");
+    const figs = D.dresses.map(d => `<figure style="background:${d.bg}">${still(d.id, d.name)}</figure>`).join("");
     rw.innerHTML = `<div class="runway-track">${figs}${figs}</div>`;
   }
 
-  /* ---- Feel the drape (crossfading feature) ---- */
+  /* ---- Feel the drape (crossfading 3D renders) ---- */
   const dm = $("#drapeMedia");
   if (dm) {
-    const pics = ["assets/img/looks/anarkali-model.jpg", "assets/img/looks/tailor-a.jpg", "assets/img/looks/cust-b.jpg", "assets/img/looks/sale-b.jpg", "assets/img/looks/kids.jpg"];
-    dm.insertAdjacentHTML("afterbegin", pics.map((p, i) => `<img src="${p}" alt="" class="${i === 0 ? "on" : ""}">`).join(""));
-    const ims = $$("img", dm); let k = 0;
-    setInterval(() => { ims[k].classList.remove("on"); k = (k + 1) % ims.length; ims[k].classList.add("on"); }, 3200);
+    const ids = ["rose-zari", "white-chikan", "teal-suit", "mustard-anarkali", "pink-floral"];
+    dm.insertAdjacentHTML("afterbegin", ids.map((id, i) => `<div class="drape-slide${i === 0 ? " on" : ""}" style="background:radial-gradient(70% 80% at 50% 45%,#fff,${dressById[id].bg})">${still(id)}</div>`).join(""));
+    const sl = $$(".drape-slide", dm); let k = 0;
+    setInterval(() => { sl[k].classList.remove("on"); k = (k + 1) % sl.length; sl[k].classList.add("on"); }, 3200);
   }
+  $$("[data-drape-still]").forEach(el => { const d = dressById[el.dataset.drapeStill]; el.style.background = d.bg; el.innerHTML = still(d.id, d.name); });
 
   /* ---- In motion reel strip ---- */
   const reels = $("#reels");
   if (reels) {
-    const list = [...D.looks.map(l => ({ img: l.img, title: l.name, url: D.shop.instagram })), ...D.posts.slice(0, 4).map(p => ({ img: p.img, title: p.title, url: p.url }))];
+    const list = D.posts.map(p => ({ img: p.img, title: p.title, url: p.url }));
     reels.innerHTML = list.map(r => `<a class="reel" href="${r.url}" target="_blank" rel="noopener"><img src="${r.img}" alt="${r.title}" loading="lazy"><span>${r.title}</span></a>`).join("");
   }
 
@@ -436,18 +424,16 @@
      ========================================================= */
   const grid = $("#productGrid");
   if (grid) {
-    const realItems = D.looks.map(l => ({ name: l.name, cat: l.cat, img: l.img, note: l.note, offer: l.offer }));
-    const fabricItems = D.rail.map(r => ({ name: `${r.name} ${r.cat === "Kurtis" ? "Kurti" : r.cat === "Co-ord Sets" ? "Co-ord Set" : r.cat === "3 Piece Suits" ? "Suit Set" : "Dress"}`, cat: r.cat, fabric: r, note: `${r.print[0].toUpperCase() + r.print.slice(1)} print in ${r.name.split(" ")[0].toLowerCase()}. Ask us for current stock in this colour family.` }));
-    const all = [...realItems, ...fabricItems];
-    const cats = ["All", "Kurtis", "Co-ord Sets", "3 Piece Suits", "Designer Dresses", "Kids Wear", "Blouses", "Custom Stitching"];
+    const all = D.dresses.map(d => ({ id: d.id, name: d.name, cat: d.cat, note: d.note, bg: d.bg, post: d.post, offer: "10% off" }));
+    const cats = ["All", "Kurtis", "Co-ord Sets", "3 Piece Suits", "Designer Dresses"];
     const chips = $("#gridChips");
     chips.innerHTML = cats.map((c, i) => `<button class="chip${i === 0 ? " active" : ""}" data-c="${c}">${c}</button>`).join("");
     const draw = (c) => {
       const list = c === "All" ? all : all.filter(p => p.cat === c);
       grid.innerHTML = list.map((p, i) => `
         <article class="p-card reveal" style="transition-delay:${(i % 4) * .06}s">
-          <div class="ph" ${p.fabric ? `style="--s:${p.fabric.base}"` : ""}>
-            ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<canvas class="fabric-ph" data-print="${p.fabric.print}" data-base="${p.fabric.base}" data-ink="${p.fabric.ink}" width="360" height="444"></canvas>`}
+          <div class="ph" style="--s:${p.bg};background:radial-gradient(80% 70% at 50% 40%,#fff,${p.bg})">
+            ${still(p.id, p.name)}
             <span class="badge">${p.cat}</span>
             ${p.offer ? `<span class="badge hot">${p.offer}</span>` : ""}
           </div>
@@ -457,10 +443,10 @@
             <div class="acts">
               <button class="btn btn-primary" data-add="${all.indexOf(p)}">Add to bag</button>
               <a class="btn btn-ghost" href="${waLink(`Hi Neev Collection! Is the "${p.name}" available?`)}" target="_blank" rel="noopener">Ask</a>
+              <a class="btn btn-ghost" href="${p.post}" target="_blank" rel="noopener" aria-label="See on Instagram" style="flex:0 0 auto">IG</a>
             </div>
           </div>
         </article>`).join("") || `<p class="lede">New pieces in this category arrive often. <a href="${waLink("Hi! What's new in " + c + "?")}" style="color:var(--rani);font-weight:800">Ask us on WhatsApp</a>.</p>`;
-      $$("canvas.fabric-ph", grid).forEach(cv => window.neevPaintFabric?.(cv, cv.dataset.print, cv.dataset.base, cv.dataset.ink));
       window.neevReveal(grid);
       neevTilt(".p-card", 6);
     };
@@ -472,7 +458,7 @@
     grid.addEventListener("click", e => {
       const b = e.target.closest("[data-add]"); if (!b) return;
       const p = all[+b.dataset.add];
-      neevAddToBag({ name: p.name, cat: p.cat, img: p.img, color: p.fabric?.base });
+      neevAddToBag({ name: p.name, cat: p.cat, img: (window.neevStills || {})[p.id], color: p.bg });
     });
     const hash = decodeURIComponent(location.hash.slice(1));
     const fromHash = cats.find(c => c.toLowerCase().replace(/[^a-z0-9]+/g, "-") === hash);

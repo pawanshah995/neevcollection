@@ -24,6 +24,111 @@ window.NEEV = {
     stitchingFrom: 700
   },
 
+
+  /* ============================================================
+     10 REAL DRESSES from @neevcollection_ — rebuilt as 3D models
+     using the actual fabric cut from each Instagram post.
+     type: kurti | anarkali | dress | tiered | top
+     fab: { file, pw, ph }  (pw/ph = swatch size in source pixels)
+     ============================================================ */
+  dresses: [
+    {
+      id: "navy-daisy", name: "Navy Daisy Kurta Set", cat: "Kurtis", type: "kurti", sleeve: "3/4",
+      body: { file: "navy-daisy-body", pw: 150, ph: 200 },
+      pants: { color: "#f3efe6", style: "palazzo" },
+      bg: "#dfe7f3",
+      note: "Premium cotton kurta in deep navy with a bold white daisy print, paired with a crisp white palazzo.",
+      tags: ["2 piece set", "Cotton", "Embroidered neckline"],
+      post: "https://www.instagram.com/p/De0yt_mua0D/"
+    },
+    {
+      id: "pink-buti", name: "Pink Buti Kurti Set", cat: "Kurtis", type: "kurti", sleeve: "bell",
+      body: { file: "pink-buti-body", pw: 160, ph: 210 },
+      pants: { same: true, style: "straight" },
+      bg: "#fbe1e8",
+      note: "Soft, comfortable kurti in rose pink with an all-over white buti print and flared bell sleeves.",
+      tags: ["Kurti + pant", "Bell sleeves", "Everyday & festive"],
+      post: "https://www.instagram.com/p/DeqnbmbOnJJ/"
+    },
+    {
+      id: "white-chikan", name: "White Embroidered Anarkali", cat: "Designer Dresses", type: "anarkali", sleeve: "3/4",
+      body: { file: "white-chikan-body", pw: 90, ph: 140 },
+      yoke: { file: "white-chikan-yoke", w: .62, h: .62, y: -.32 },
+      dupatta: { same: true },
+      bg: "#f1ecf6",
+      note: "A breezy white anarkali with a pink and purple floral embroidered yoke and a matching dupatta.",
+      tags: ["Embroidered yoke", "With dupatta", "Cotton"],
+      post: "https://www.instagram.com/p/DeOJQo3MU7v/"
+    },
+    {
+      id: "teal-suit", name: "Teal 3 Piece Suit", cat: "3 Piece Suits", type: "kurti", sleeve: "3/4",
+      body: { file: "teal-suit-body", pw: 110, ph: 160 },
+      pants: { file: "teal-suit-print", pw: 75, ph: 130, style: "straight" },
+      dupatta: { file: "teal-suit-print", pw: 75, ph: 130 },
+      bg: "#dcefee",
+      note: "Solid teal kurta with a notched neck, paired with a printed straight pant and matching printed dupatta.",
+      tags: ["Top + bottom + dupatta", "Printed dupatta", "Straight pant"],
+      post: "https://www.instagram.com/p/DeLh6HEMAMH/"
+    },
+    {
+      id: "green-coord", name: "Pista Embroidered Co-ord", cat: "Co-ord Sets", type: "top", sleeve: "3/4",
+      body: { file: "green-coord-body", pw: 60, ph: 80 },
+      motif: { file: "green-coord-motif", w: .5, h: .5, y: -.62 },
+      pants: { same: true, style: "straight" },
+      bg: "#e8f1d9",
+      note: "Pista green co-ord with a bright floral embroidered motif, a relaxed top and straight-fit bottoms.",
+      tags: ["Co-ord set", "Floral embroidery", "Relaxed fit"],
+      post: "https://www.instagram.com/p/DeI6gUysv9s/"
+    },
+    {
+      id: "lavender-floral", name: "Lavender Floral Tiered Set", cat: "Co-ord Sets", type: "tiered", sleeve: "short",
+      body: { file: "lavender-floral-body", pw: 100, ph: 110 },
+      bg: "#ece6fa",
+      note: "Lavender floral co-ord with short pom-pom sleeves, a tie-up waist and a flowy tiered bottom.",
+      tags: ["Tiered", "Short sleeves", "Floral print"],
+      post: "https://www.instagram.com/p/DeGWQ7iMg2c/"
+    },
+    {
+      id: "pink-floral", name: "Blush Floral Midi Set", cat: "Co-ord Sets", type: "dress", sleeve: "3/4",
+      body: { file: "pink-floral-body", pw: 100, ph: 150 },
+      border: { file: "pink-floral-border", pw: 190, ph: 90, h: .55 },
+      bg: "#fbe8ea",
+      note: "V-neck blush pink set with a fitted bodice, a flowy bottom and a rose floral border.",
+      tags: ["V-neck", "Floral border", "3/4 sleeves"],
+      post: "https://www.instagram.com/p/Dd-pUnXM5Fe/"
+    },
+    {
+      id: "blue-black", name: "Indigo Floral Top & Black Palazzo", cat: "Co-ord Sets", type: "top", sleeve: "none", short: true,
+      body: { file: "blue-black-top", pw: 110, ph: 90 },
+      pants: { file: "blue-black-body", pw: 150, ph: 160, style: "palazzo" },
+      bg: "#dde6f5",
+      note: "Indigo floral handkerchief-hem top paired with wide-leg black palazzo pants with embroidered detail.",
+      tags: ["Co-ord set", "Wide-leg palazzo", "Floral top"],
+      post: "https://www.instagram.com/p/Dd0TYH3MUjF/"
+    },
+    {
+      id: "mustard-anarkali", name: "Mustard Buti Anarkali Set", cat: "Designer Dresses", type: "anarkali", sleeve: "none",
+      body: { file: "mustard-anarkali-body", pw: 110, ph: 150 },
+      pants: { same: true, style: "straight" },
+      bg: "#f7ead0",
+      note: "Sleeveless mustard anarkali with a gold medallion print and a flowing flared hem. Made for everyday and festive wear.",
+      tags: ["Anarkali", "Sleeveless", "Kurta set"],
+      post: "https://www.instagram.com/p/DdVbSTLsEbv/"
+    },
+    {
+      id: "rose-zari", name: "Rose Zari Suit with Dupatta", cat: "3 Piece Suits", type: "kurti", sleeve: "3/4", long: true,
+      body: { file: "rose-zari-body", pw: 85, ph: 200 },
+      border: { file: "rose-zari-border", pw: 170, ph: 62, h: .38 },
+      yoke: { file: "rose-zari-yoke", w: .17, h: .55, y: -.3 },
+      pants: { same: true, style: "straight" },
+      dupatta: { same: true },
+      bg: "#f6e1e4",
+      note: "Dusty rose suit with zari butis, a gold embroidered hem and placket, and a matching dupatta.",
+      tags: ["3 piece suit", "Zari embroidery", "Occasion wear"],
+      post: "https://www.instagram.com/p/Dc-T56MsC-C/"
+    }
+  ],
+
   /* Real looks from the Neev Collection Instagram */
   looks: [
     {
@@ -128,14 +233,14 @@ window.NEEV = {
 
   /* Category cards ("Pick a Style") */
   categories: [
-    { name: "Kurtis", sub: "Everyday to festive", color: "#1f6feb", img: "assets/img/looks/sale-a.jpg" },
-    { name: "Co-ord Sets", sub: "Matching & modern", color: "#e8590c", img: "assets/img/hl-coords.jpg" },
-    { name: "3 Piece Suits", sub: "Kurta · Pant · Dupatta", color: "#0ca678", img: "assets/img/looks/sale-b.jpg" },
-    { name: "Designer Dresses", sub: "Anarkalis & gowns", color: "#d6336c", img: "assets/img/looks/anarkali-model.jpg" },
-    { name: "Custom Stitching", sub: "From ₹700", color: "#7048e8", img: "assets/img/looks/cust-b.jpg" },
-    { name: "Kids Wear", sub: "For little stars", color: "#f08c00", img: "assets/img/looks/kids.jpg" },
-    { name: "Blouses", sub: "Made to measure", color: "#2b8a3e", img: "assets/img/looks/blouse-a.jpg" },
-    { name: "Lehenga & Jackets", sub: "Occasion wear", color: "#c2255c", img: "assets/img/looks/tailor-b.jpg" }
+    { name: "Kurtis", sub: "Everyday to festive", color: "#1f6feb", still: "navy-daisy" },
+    { name: "Co-ord Sets", sub: "Matching & modern", color: "#e8590c", still: "green-coord" },
+    { name: "3 Piece Suits", sub: "Kurta · Pant · Dupatta", color: "#0ca678", still: "teal-suit" },
+    { name: "Designer Dresses", sub: "Anarkalis & gowns", color: "#d6336c", still: "white-chikan" },
+    { name: "Custom Stitching", sub: "From ₹700", color: "#7048e8", still: "rose-zari" },
+    { name: "Midi Sets", sub: "Flowy & floral", color: "#f08c00", still: "pink-floral", link: "collection.html#co-ord-sets" },
+    { name: "Palazzo Sets", sub: "Wide-leg comfort", color: "#2b8a3e", still: "blue-black", link: "collection.html#co-ord-sets" },
+    { name: "Anarkalis", sub: "Flowing & festive", color: "#c2255c", still: "mustard-anarkali", link: "collection.html#designer-dresses" }
   ],
 
   /* Kurtis on the 3D rail — palette + print style for each */

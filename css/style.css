@@ -494,3 +494,22 @@ body.bag-open .drawer-bg{opacity:1;visibility:visible}
   .drape-center{grid-column:1/-1;order:-1}
   .weave-meta ol{display:none}
 }
+
+/* ============ 3D dress models ============ */
+#studio-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#studio-canvas:active{cursor:grabbing}
+.look-figure{background:radial-gradient(80% 70% at 50% 40%,#fff,#f3eef6);transition:background .6s}
+.spin-hint{position:absolute;left:50%;bottom:.9rem;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.88);color:var(--ink);font-size:.72rem;font-weight:800;padding:.35rem .8rem;border-radius:999px;pointer-events:none}
+.look-thumb{background:#f4eff5;opacity:.7}
+.look-thumb img,.runway figure img,.cat-card .photo img,.p-card .ph img,.drape-tile img,.drape-slide img{object-fit:contain}
+.runway figure{border-radius:28px}
+.drape-tile{border-radius:20px;aspect-ratio:3/4;overflow:hidden;box-shadow:0 30px 40px -30px rgba(0,0,0,.4)}
+.drape-tile img{width:100%;height:100%}
+.drape-col.right .drape-tile{aspect-ratio:3/3.6}
+.drape-slide{position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity 1.1s,transform 5s linear}
+.drape-slide.on{opacity:1;transform:none}
+.drape-slide img{width:100%;height:100%}
+.drape-media{background:#f6f1f7}
+.p-card .ph img{padding:4% 0 0}
+.p-card .acts .btn{white-space:nowrap;padding:.6rem .8rem}
+.p-card .acts .btn-ghost{flex:0 0 auto}
