@@ -9,7 +9,7 @@
   const page = document.body.dataset.page || "home";
 
   const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-  const still = (id, alt = "") => `<img data-still="${id}" src="${(window.neevStills || {})[id] || BLANK}" alt="${alt}">`;
+  const still = (id, alt = "") => `<img src="assets/renders/${id}.webp" alt="${alt}" loading="lazy" decoding="async">`;
   const fillStills = () => { const st = window.neevStills || {}; $$("img[data-still]").forEach(i => { if (st[i.dataset.still] && i.src !== st[i.dataset.still]) i.src = st[i.dataset.still]; }); };
   window.addEventListener("neev:stills", fillStills);
   const dressById = Object.fromEntries((D.dresses || []).map(d => [d.id, d]));
@@ -52,7 +52,7 @@
     </div>`;
   document.body.prepend(nav);
 
-  const tickerWords = ["Kurtis", "Co-ord Sets", "3 Piece Suits", "Designer Dresses", "Custom Stitching from ₹700", "Kids Wear", "Blouse Stitching", "South Bopal · Ahmedabad", "DM “NEEV” to Purchase"];
+  const tickerWords = ["Kurtis", "Co-ord Sets", "3 Piece Suits", "Designer Dresses", "Custom Stitching from ₹700", "Kids Wear", "Blouse Stitching", "South Bopal · Ahmedabad", "Open Daily 10 AM – 8:30 PM", "Real Fabrics · Real Fit"];
   const tickerHTML = `<div class="ticker-track">${[...tickerWords, ...tickerWords].map(w => `<span>${w}</span>`).join("")}</div>`;
   $$("[data-ticker]").forEach(el => { el.classList.add("ticker"); el.innerHTML = tickerHTML; });
 
@@ -152,7 +152,7 @@
     $("#bagCount").textContent = bag.length;
     const box = $("#bagItems");
     if (!bag.length) {
-      box.innerHTML = `<div class="empty"><p style="font-size:2.4rem">👗</p><p>Your bag is empty.<br>Add looks you love and send them to us in one message.</p></div>`;
+      box.innerHTML = `<div class="empty"><p style="display:grid;place-items:center;color:var(--rani)">${icons.bag.replace(/width="18" height="18"/, `width="40" height="40"`)}</p><p>Your bag is empty.<br>Add looks you love and send them to us in one message.</p></div>`;
     } else {
       box.innerHTML = bag.map((it, i) => `
         <div class="bag-item">
@@ -205,9 +205,31 @@
   /* ---------------- loader ---------------- */
   const loader = $(".loader");
   if (loader) {
-    const done = () => loader.classList.add("done");
-    addEventListener("load", () => setTimeout(done, 450));
-    setTimeout(done, 3500);
+    const t0 = performance.now(), MIN = 2600;
+    const pctEl = $(".ld-pct span", loader);
+    let shown = 0, target = 8, finished = false;
+    const imgs = [...document.images];
+    const measure = () => {
+      const ok = imgs.filter(i => i.complete).length;
+      target = Math.max(target, Math.min(92, 10 + 82 * ok / Math.max(1, imgs.length)));
+    };
+    imgs.forEach(i => i.complete || i.addEventListener("load", measure, { once: true }));
+    measure();
+    const tick = () => {
+      shown += (target - shown) * .12;
+      if (target === 100 && shown > 99.4) shown = 100;
+      window.neevLoadP = shown / 100;
+      if (pctEl) pctEl.textContent = Math.round(shown);
+      if (shown < 100) requestAnimationFrame(tick);
+      else setTimeout(() => loader.classList.add("done"), 250);
+    };
+    requestAnimationFrame(tick);
+    const finish = () => {
+      if (finished) return; finished = true;
+      setTimeout(() => { target = 100; }, Math.max(0, MIN - (performance.now() - t0)));
+    };
+    addEventListener("load", finish);
+    setTimeout(finish, 4500);
   }
 
   /* ---------------- cursor ---------------- */
@@ -288,7 +310,7 @@
       if (t) show(+t.dataset.i);
       if (e.target.closest("[data-prev]")) show(idx - 1);
       if (e.target.closest("[data-next]")) show(idx + 1);
-      if (e.target.closest("[data-add]")) { const d = L[idx]; neevAddToBag({ name: d.name, cat: d.cat, img: (window.neevStills || {})[d.id], color: d.bg }); }
+      if (e.target.closest("[data-add]")) { const d = L[idx]; neevAddToBag({ name: d.name, cat: d.cat, img: `assets/renders/${d.id}.webp`, color: d.bg }); }
     });
     show(0);
   }
@@ -331,7 +353,7 @@
         <img src="${p.img}" alt="${p.title}" loading="lazy">
         <div class="story-bar"><i></i></div>
         <div class="bar"><img src="assets/img/logo.jpg" alt="">neevcollection_</div>
-        <div class="meta"><small>Neev Collection</small>${p.title}<div class="price-tag"><span class="mini">View post</span><span class="mini alt">DM “NEEV”</span></div></div>
+        <div class="meta"><small>Neev Collection</small>${p.title}<div class="price-tag"><span class="mini">View post</span><span class="mini alt">@neevcollection_</span></div></div>
       </div>`).join("");
     const items = $$(".cf-item", cf);
     let cur = 2;
@@ -339,7 +361,7 @@
       const w = innerWidth < 640 ? 150 : 230;
       items.forEach((el, i) => {
         const d = i - cur, a = Math.abs(d);
-        el.style.transform = `translateX(${d * w}px) translateZ(${-a * 160}px) rotateY(${d === 0 ? 0 : d > 0 ? -38 : 38}deg) scale(${d === 0 ? 1.06 : 1})`;
+        el.style.transform = d === 0 ? "none" : `translateX(${d * w}px) translateZ(${-a * 160}px) rotateY(${d > 0 ? -38 : 38}deg)`;
         el.style.zIndex = 100 - a;
         el.style.opacity = a > 3 ? 0 : 1;
         el.style.filter = d === 0 ? "none" : `brightness(${.55 - a * .06})`;
@@ -402,19 +424,19 @@
   if (des) {
     const state = { garment: "Kurti", color: null, neck: "Round", sleeve: "3/4th" };
     const sw = $("#swatches", des);
-    sw.innerHTML = D.rail.map((r, i) => `<button class="swatch${i === 0 ? " active" : ""}" style="--s:${r.base}" data-i="${i}" aria-label="${r.name}" title="${r.name}"></button>`).join("");
-    state.color = D.rail[0];
+    sw.innerHTML = D.dresses.map((r, i) => `<button class="swatch${i === 0 ? " active" : ""}" style="background:url(assets/fabrics/${r.body.file}.jpg) center/180% no-repeat" data-i="${i}" aria-label="${r.name} fabric" title="${r.name}"></button>`).join("");
+    state.color = D.dresses[0];
     const upd = () => {
-      $("#designSummary").textContent = `${state.color.name} ${state.garment} · ${state.neck} neck · ${state.sleeve} sleeves`;
+      $("#designSummary").textContent = `${state.garment} in the ${state.color.name} fabric · ${state.neck} neck · ${state.sleeve} sleeves`;
       window.dispatchEvent(new CustomEvent("neev:weave", { detail: state.color }));
     };
     des.addEventListener("click", e => {
       const s = e.target.closest(".swatch");
-      if (s) { $$(".swatch", des).forEach(x => x.classList.remove("active")); s.classList.add("active"); state.color = D.rail[+s.dataset.i]; upd(); }
+      if (s) { $$(".swatch", des).forEach(x => x.classList.remove("active")); s.classList.add("active"); state.color = D.dresses[+s.dataset.i]; upd(); }
       const o = e.target.closest(".opt");
       if (o) { $$(`.opt[data-k="${o.dataset.k}"]`, des).forEach(x => x.classList.remove("active")); o.classList.add("active"); state[o.dataset.k] = o.dataset.v; upd(); }
-      if (e.target.closest("[data-design-add]")) neevAddToBag({ name: `Custom ${state.garment}`, detail: `${state.color.name}, ${state.neck} neck, ${state.sleeve} sleeves`, color: state.color.base });
-      if (e.target.closest("[data-design-wa]")) open(waLink(`Hi Neev Collection! I'd like a custom-stitched ${state.garment}:\n• Colour/print: ${state.color.name}\n• Neck: ${state.neck}\n• Sleeves: ${state.sleeve}\n\nCan you help?`), "_blank", "noopener");
+      if (e.target.closest("[data-design-add]")) neevAddToBag({ name: `Custom ${state.garment}`, detail: `${state.color.name} fabric, ${state.neck} neck, ${state.sleeve} sleeves`, img: `assets/fabrics/${state.color.body.file}.jpg`, color: state.color.bg });
+      if (e.target.closest("[data-design-wa]")) open(waLink(`Hi Neev Collection! I'd like a custom-stitched ${state.garment}:\n• Fabric like: ${state.color.name}\n• Neck: ${state.neck}\n• Sleeves: ${state.sleeve}\n\nCan you help?`), "_blank", "noopener");
     });
     upd();
   }
@@ -458,7 +480,7 @@
     grid.addEventListener("click", e => {
       const b = e.target.closest("[data-add]"); if (!b) return;
       const p = all[+b.dataset.add];
-      neevAddToBag({ name: p.name, cat: p.cat, img: (window.neevStills || {})[p.id], color: p.bg });
+      neevAddToBag({ name: p.name, cat: p.cat, img: `assets/renders/${p.id}.webp`, color: p.bg });
     });
     const hash = decodeURIComponent(location.hash.slice(1));
     const fromHash = cats.find(c => c.toLowerCase().replace(/[^a-z0-9]+/g, "-") === hash);

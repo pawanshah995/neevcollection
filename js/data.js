@@ -34,7 +34,7 @@ window.NEEV = {
   dresses: [
     {
       id: "navy-daisy", name: "Navy Daisy Kurta Set", cat: "Kurtis", type: "kurti", sleeve: "3/4",
-      body: { file: "navy-daisy-body", pw: 150, ph: 200 },
+      body: { file: "navy-daisy-body", pw: 143, ph: 220 },
       pants: { color: "#f3efe6", style: "palazzo" },
       bg: "#dfe7f3",
       note: "Premium cotton kurta in deep navy with a bold white daisy print, paired with a crisp white palazzo.",
@@ -43,7 +43,7 @@ window.NEEV = {
     },
     {
       id: "pink-buti", name: "Pink Buti Kurti Set", cat: "Kurtis", type: "kurti", sleeve: "bell",
-      body: { file: "pink-buti-body", pw: 160, ph: 210 },
+      body: { file: "pink-buti-body", pw: 166, ph: 210 },
       pants: { same: true, style: "straight" },
       bg: "#fbe1e8",
       note: "Soft, comfortable kurti in rose pink with an all-over white buti print and flared bell sleeves.",
@@ -51,8 +51,8 @@ window.NEEV = {
       post: "https://www.instagram.com/p/DeqnbmbOnJJ/"
     },
     {
-      id: "white-chikan", name: "White Embroidered Anarkali", cat: "Designer Dresses", type: "anarkali", sleeve: "3/4",
-      body: { file: "white-chikan-body", pw: 90, ph: 140 },
+      id: "white-chikan", name: "White Embroidered Anarkali", cat: "Designer Dresses", type: "anarkali", sleeve: "3/4", neck: "v",
+      body: { file: "white-chikan-body", pw: 67, ph: 127 },
       yoke: { file: "white-chikan-yoke", w: .62, h: .62, y: -.32 },
       dupatta: { same: true },
       bg: "#f1ecf6",
@@ -62,17 +62,17 @@ window.NEEV = {
     },
     {
       id: "teal-suit", name: "Teal 3 Piece Suit", cat: "3 Piece Suits", type: "kurti", sleeve: "3/4",
-      body: { file: "teal-suit-body", pw: 110, ph: 160 },
-      pants: { file: "teal-suit-print", pw: 75, ph: 130, style: "straight" },
-      dupatta: { file: "teal-suit-print", pw: 75, ph: 130 },
+      body: { file: "teal-suit-body", pw: 111, ph: 127 },
+      pants: { file: "teal-suit-print", pw: 95, ph: 119, style: "straight" },
+      dupatta: { file: "teal-suit-print", pw: 95, ph: 119 },
       bg: "#dcefee",
       note: "Solid teal kurta with a notched neck, paired with a printed straight pant and matching printed dupatta.",
       tags: ["Top + bottom + dupatta", "Printed dupatta", "Straight pant"],
       post: "https://www.instagram.com/p/DeLh6HEMAMH/"
     },
     {
-      id: "green-coord", name: "Pista Embroidered Co-ord", cat: "Co-ord Sets", type: "top", sleeve: "3/4",
-      body: { file: "green-coord-body", pw: 60, ph: 80 },
+      id: "green-coord", name: "Pista Embroidered Co-ord", cat: "Co-ord Sets", type: "top", sleeve: "3/4", neck: "v",
+      body: { file: "green-coord-body", pw: 55, ph: 71 },
       motif: { file: "green-coord-motif", w: .5, h: .5, y: -.62 },
       pants: { same: true, style: "straight" },
       bg: "#e8f1d9",
@@ -82,33 +82,33 @@ window.NEEV = {
     },
     {
       id: "lavender-floral", name: "Lavender Floral Tiered Set", cat: "Co-ord Sets", type: "tiered", sleeve: "short",
-      body: { file: "lavender-floral-body", pw: 100, ph: 110 },
+      body: { file: "lavender-floral-body", pw: 95, ph: 150 },
       bg: "#ece6fa",
       note: "Lavender floral co-ord with short pom-pom sleeves, a tie-up waist and a flowy tiered bottom.",
       tags: ["Tiered", "Short sleeves", "Floral print"],
       post: "https://www.instagram.com/p/DeGWQ7iMg2c/"
     },
     {
-      id: "pink-floral", name: "Blush Floral Midi Set", cat: "Co-ord Sets", type: "dress", sleeve: "3/4",
-      body: { file: "pink-floral-body", pw: 100, ph: 150 },
-      border: { file: "pink-floral-border", pw: 190, ph: 90, h: .55 },
+      id: "pink-floral", name: "Blush Floral Midi Set", cat: "Co-ord Sets", type: "dress", sleeve: "3/4", neck: "v",
+      body: { file: "pink-floral-body", pw: 139, ph: 177 },
+      border: { file: "pink-floral-border", pw: 190, ph: 108, h: .5 },
       bg: "#fbe8ea",
       note: "V-neck blush pink set with a fitted bodice, a flowy bottom and a rose floral border.",
       tags: ["V-neck", "Floral border", "3/4 sleeves"],
       post: "https://www.instagram.com/p/Dd-pUnXM5Fe/"
     },
     {
-      id: "blue-black", name: "Indigo Floral Top & Black Palazzo", cat: "Co-ord Sets", type: "top", sleeve: "none", short: true,
-      body: { file: "blue-black-top", pw: 110, ph: 90 },
-      pants: { file: "blue-black-body", pw: 150, ph: 160, style: "palazzo" },
+      id: "blue-black", name: "Indigo Floral Top & Black Palazzo", cat: "Co-ord Sets", type: "top", sleeve: "none", short: true, neck: "square", strap: true,
+      body: { file: "blue-black-top", pw: 95, ph: 111 },
+      pants: { file: "blue-black-body", pw: 158, ph: 238, style: "palazzo" },
       bg: "#dde6f5",
       note: "Indigo floral handkerchief-hem top paired with wide-leg black palazzo pants with embroidered detail.",
       tags: ["Co-ord set", "Wide-leg palazzo", "Floral top"],
       post: "https://www.instagram.com/p/Dd0TYH3MUjF/"
     },
     {
-      id: "mustard-anarkali", name: "Mustard Buti Anarkali Set", cat: "Designer Dresses", type: "anarkali", sleeve: "none",
-      body: { file: "mustard-anarkali-body", pw: 110, ph: 150 },
+      id: "mustard-anarkali", name: "Mustard Buti Anarkali Set", cat: "Designer Dresses", type: "anarkali", sleeve: "none", neck: "v",
+      body: { file: "mustard-anarkali-body", pw: 129, ph: 170 },
       pants: { same: true, style: "straight" },
       bg: "#f7ead0",
       note: "Sleeveless mustard anarkali with a gold medallion print and a flowing flared hem. Made for everyday and festive wear.",
@@ -117,9 +117,9 @@ window.NEEV = {
     },
     {
       id: "rose-zari", name: "Rose Zari Suit with Dupatta", cat: "3 Piece Suits", type: "kurti", sleeve: "3/4", long: true,
-      body: { file: "rose-zari-body", pw: 85, ph: 200 },
-      border: { file: "rose-zari-border", pw: 170, ph: 62, h: .38 },
-      yoke: { file: "rose-zari-yoke", w: .17, h: .55, y: -.3 },
+      body: { file: "rose-zari-body", pw: 67, ph: 71 },
+      border: { file: "rose-zari-border", pw: 178, ph: 71, h: .34 },
+      yoke: { file: "rose-zari-yoke", w: .19, h: .7, y: -.36 },
       pants: { same: true, style: "straight" },
       dupatta: { same: true },
       bg: "#f6e1e4",
@@ -269,8 +269,7 @@ window.NEEV = {
     { img: "assets/img/posts/blouse.jpg", url: "https://www.instagram.com/neevcollection_/p/Df_RjkvMVKQ/", title: "A Customer's Custom Look" },
     { img: "assets/img/posts/poster-nov15.jpg", url: "https://www.instagram.com/neevcollection_/p/DfyX01bsYrp/", title: "Shop Resumes Today" },
     { img: "assets/img/posts/hamper.jpg", url: "https://www.instagram.com/neevcollection_/p/DfjDawSM9qq/", title: "Happy Diwali New Year" },
-    { img: "assets/img/posts/text-nov07.jpg", url: "https://www.instagram.com/neevcollection_/p/DfdxW83MZOf/", title: "Happy Diwali" },
-    { img: "assets/img/posts/stitch-700.jpg", url: "https://www.instagram.com/neevcollection_/p/DgCA5G2sfPE/", title: "Stitching from ₹700" }
+    { img: "assets/img/posts/text-nov07.jpg", url: "https://www.instagram.com/neevcollection_/p/DfdxW83MZOf/", title: "Happy Diwali" }
   ],
 
   reviews: [

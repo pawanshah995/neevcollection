@@ -9,7 +9,7 @@ import * as THREE from "three";
 
 const D = window.NEEV;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DPR = Math.min(devicePixelRatio || 1, 1.75);
+const DPR = Math.min(devicePixelRatio || 1, 1.35);
 
 function fabricTexture(print, base, ink, opts = {}, w = 512, h = 512) {
   const c = document.createElement("canvas");
@@ -33,7 +33,7 @@ function makeRenderer(canvas, alpha = true) {
 /* run a loop only while the canvas is on screen */
 function loop(canvas, renderer, camera, tick) {
   let visible = true, raf = 0;
-  const clock = new THREE.Clock();
+  let tPrev = performance.now() / 1000, tAcc = 0;
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -44,13 +44,14 @@ function loop(canvas, renderer, camera, tick) {
   const frame = () => {
     raf = 0;
     if (!visible) return;
-    tick(clock.getElapsedTime(), clock.getDelta());
+    const now = performance.now() / 1000, dt = Math.min(.05, now - tPrev); tPrev = now; tAcc += dt;
+    tick(tAcc, dt);
     renderer.render(tick.scene, camera);
     if (!reduce) raf = requestAnimationFrame(frame);
   };
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible && !raf) raf = requestAnimationFrame(frame);
+    if (visible && !raf) { tPrev = performance.now() / 1000; raf = requestAnimationFrame(frame); }
   }).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
   resize();
@@ -158,38 +159,6 @@ function hero(canvas) {
 /* ------------------------------------------------------------
    2. RAIL — kurtis on hangers
    ------------------------------------------------------------ */
-function kurtiShape() {
-  const s = new THREE.Shape();
-  s.moveTo(-.2, 0);
-  s.quadraticCurveTo(0, -.34, .2, 0);        // neckline
-  s.lineTo(.55, -.04);                       // right shoulder
-  s.lineTo(.98, -.34);                       // sleeve top
-  s.lineTo(.84, -.86);                       // sleeve end
-  s.lineTo(.6, -.72);                        // underarm
-  s.quadraticCurveTo(.5, -1.2, .56, -1.5);   // waist
-  s.quadraticCurveTo(.72, -2.2, .92, -2.75); // flare
-  s.quadraticCurveTo(0, -2.86, -.92, -2.75); // hem
-  s.quadraticCurveTo(-.72, -2.2, -.56, -1.5);
-  s.quadraticCurveTo(-.5, -1.2, -.6, -.72);
-  s.lineTo(-.84, -.86);
-  s.lineTo(-.98, -.34);
-  s.lineTo(-.55, -.04);
-  s.lineTo(-.2, 0);
-  return s;
-}
-function kurtiGeometry() {
-  const geo = new THREE.ShapeGeometry(kurtiShape(), 18);
-  // denser mesh for bending: subdivide by re-triangulating via a grid mask is overkill;
-  // instead bend the vertices of the shape triangulation (enough for a soft curve)
-  const pos = geo.attributes.position, uv = geo.attributes.uv;
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), y = pos.getY(i);
-    uv.setXY(i, (x + 1) / 2, (y + 2.9) / 2.95);
-    pos.setZ(i, -x * x * .22 + Math.sin(y * 3) * .02);
-  }
-  geo.computeVertexNormals();
-  return geo;
-}
 function hangerMesh(mat) {
   const g = new THREE.Group();
   const bar = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
@@ -210,7 +179,7 @@ function rail(canvas) {
   renderer.shadowMap.enabled = true;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, .1, 80);
-  camera.position.set(0, -.6, 8.2);
+  camera.position.set(0, .35, 6.6);
 
   scene.add(new THREE.HemisphereLight("#ffffff", "#f1e6d8", 1.4));
   const key = new THREE.DirectionalLight("#fff6ea", 2.2); key.position.set(3, 5, 6); scene.add(key);
@@ -218,7 +187,7 @@ function rail(canvas) {
 
   const items = D.dresses;
   const tl = new THREE.TextureLoader();
-  const GAP = 2.15;
+  const GAP = 2.35;
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, items.length * GAP + 6, 24),
     new THREE.MeshStandardMaterial({ color: "#c9a14a", metalness: 1, roughness: .25 }));
   rod.rotation.z = Math.PI / 2; rod.position.y = 1.62;
@@ -231,30 +200,29 @@ function rail(canvas) {
 
   const hangerMat = new THREE.MeshStandardMaterial({ color: "#7a4a2a", roughness: .5, metalness: .1 });
   const goldHook = new THREE.MeshStandardMaterial({ color: "#d4ac55", metalness: 1, roughness: .3 });
-  const geo = kurtiGeometry();
   const group = new THREE.Group(); scene.add(group);
+  const hits = [];
 
   const garments = items.map((it, i) => {
-    const tex = tl.load(`assets/fabrics/${it.body.file}.jpg`);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.wrapS = tex.wrapT = THREE.MirroredRepeatWrapping;
-    tex.repeat.set(2 * 220 / it.body.pw, 2.95 * 220 / it.body.ph);
-    tex.anisotropy = 8;
-    const mat = new THREE.MeshPhysicalMaterial({ map: tex, side: THREE.DoubleSide, roughness: .55, sheen: .8, sheenColor: new THREE.Color("#ffffff"), sheenRoughness: .5 });
     const pivot = new THREE.Group();
     const h = hangerMesh(hangerMat);
     h.children[1].material = goldHook;
-    const k = new THREE.Mesh(geo, mat);
-    k.position.y = .02;
-    pivot.add(h, k);
-    // pivot at the hook top so it swings from the rod
+    h.scale.setScalar(.52);
+    pivot.add(h);
     const holder = new THREE.Group();
-    pivot.position.y = -.62;
+    pivot.position.y = -.33;
     holder.add(pivot);
     holder.position.set(0, 1.62, 0);
-    holder.userData = { item: it, i, x: 0, tx: 0, s: 1, ts: 1, swing: 0, vel: 0, mesh: k };
-    k.userData.holder = holder;
+    holder.userData = { item: it, i, x: 0, tx: 0, s: 1, ts: 1, swing: 0, vel: 0 };
     group.add(holder);
+    // real 3D garment (same model as the lookbook, without trousers/dupatta)
+    import("./garments.js").then(m => m.buildHanging(it)).then(g => {
+      g.scale.setScalar(1.08);
+      g.position.y = .1;
+      g.traverse(o => { if (o.isMesh) o.userData.holder = holder; });
+      pivot.add(g);
+      hits.push(g);
+    });
     return holder;
   });
 
@@ -291,7 +259,7 @@ function rail(canvas) {
     const r = canvas.getBoundingClientRect();
     v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(v2, camera);
-    const h = ray.intersectObjects(garments.map(g => g.userData.mesh), false)[0];
+    const h = ray.intersectObjects(hits, true)[0];
     return h && h.object.userData.holder;
   };
   let hovered = null;
@@ -309,7 +277,7 @@ function rail(canvas) {
     card.querySelector(".sw").style.background = `url(assets/fabrics/${it.body.file}.jpg) center/cover`;
     card.querySelector("h4").textContent = it.name;
     card.querySelector("small").textContent = it.cat;
-    card.querySelector("[data-rail-add]").onclick = () => window.neevAddToBag({ name: it.name, cat: it.cat, img: (window.neevStills || {})[it.id], color: it.bg });
+    card.querySelector("[data-rail-add]").onclick = () => window.neevAddToBag({ name: it.name, cat: it.cat, img: `assets/renders/${it.id}.webp`, color: it.bg });
     card.querySelector("[data-rail-wa]").href = window.neevWA(`Hi Neev Collection! I liked the ${it.name} (${it.cat}) on your website. Is it available in my size?`);
     card.classList.add("show");
   }
@@ -338,7 +306,7 @@ function rail(canvas) {
       g.rotation.y = Math.sin(t * .6 + i * 1.7) * .12 + u.swing * .8;
     });
     camera.position.x = Math.sin(t * .2) * .15;
-    camera.lookAt(0, -.4, 0);
+    camera.lookAt(0, .3, 0);
   };
   tick.scene = scene;
   loop(canvas, renderer, camera, tick);
@@ -349,61 +317,64 @@ function rail(canvas) {
    ------------------------------------------------------------ */
 function weave(canvas) {
   const renderer = makeRenderer(canvas);
+  renderer.toneMappingExposure = .92;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, .1, 50);
-  camera.position.set(0, 0, 9);
-  scene.add(new THREE.AmbientLight("#ffffff", .9));
-  const key = new THREE.DirectionalLight("#fff3e0", 2.2); key.position.set(2, 4, 6); scene.add(key);
-  const pink = new THREE.PointLight("#ff6aa0", 20, 20); pink.position.set(-4, -2, 4); scene.add(pink);
+  camera.position.set(0, .55, 9);
+  scene.add(new THREE.HemisphereLight("#ffffff", "#e8dccb", 1.1));
+  const key = new THREE.DirectionalLight("#fff3e0", 1.6); key.position.set(2, 4, 6); scene.add(key);
+  const rimL = new THREE.DirectionalLight("#ffc2d6", .5); rimL.position.set(-4, -2, 3); scene.add(rimL);
 
-  const SEG = 220, LEN = 16, W = .75;
-  const mk = (tex) => {
-    const geo = new THREE.PlaneGeometry(LEN, W, SEG, 2);
-    const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: tex, side: THREE.DoubleSide, roughness: .35, sheen: 1, sheenColor: new THREE.Color("#fff0d0"), clearcoat: .3 }));
+  // real fabrics from the 10 Instagram dresses, preloaded so switching is instant
+  const tl = new THREE.TextureLoader();
+  const texFor = (file, pw, ph) => {
+    const t = tl.load(`assets/fabrics/${file}.jpg`);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
+    t.repeat.set(16 * 220 / pw * .35, .75 * 220 / ph * .9);
+    t.anisotropy = 8;
+    return t;
+  };
+  const tex = Object.fromEntries(D.dresses.map(d => [d.id, texFor(d.body.file, d.body.pw, d.body.ph)]));
+
+  const SEG = 200, LEN = 16, W = .78;
+  const mk = (map) => {
+    const geo = new THREE.PlaneGeometry(LEN, W, SEG, 3);
+    const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map, side: THREE.DoubleSide, roughness: .62, sheen: .45, sheenRoughness: .5, sheenColor: new THREE.Color("#fff4e0") }));
     m.userData.base = geo.attributes.position.array.slice();
     scene.add(m);
     return m;
   };
-  const r0 = D.rail[0];
-  const ribbons = [
-    mk(fabricTexture(r0.print, r0.base, r0.ink, { hem: .18 }, 1024, 128)),
-    mk(fabricTexture("zari", "#7b1e3f", "#f2c96a", { hem: .18 }, 1024, 128)),
-    mk(fabricTexture("bandhani", "#f08c00", "#fff2d9", { hem: .18 }, 1024, 128))
-  ];
-  ribbons.forEach(r => { r.material.map.wrapS = THREE.RepeatWrapping; r.material.map.repeat.set(3, 1); });
+  const ribbons = [mk(tex[D.dresses[0].id]), mk(tex["rose-zari"]), mk(tex["mustard-anarkali"])];
+  let target = ribbons[0].material, phase = 0, boost = 0, mx = 0;
 
   addEventListener("neev:weave", e => {
-    const c = e.detail;
-    const old = ribbons[0].material.map;
-    ribbons[0].material.map = fabricTexture(c.print, c.base, c.ink, { hem: .18 }, 1024, 128);
-    ribbons[0].material.map.wrapS = THREE.RepeatWrapping; ribbons[0].material.map.repeat.set(3, 1);
-    ribbons[0].material.needsUpdate = true;
-    old.dispose();
-    spin = 1.5;
+    const d = e.detail; if (!d || !tex[d.id]) return;
+    target.map = tex[d.id]; target.needsUpdate = true;
+    boost = .9;                       // gentle speed-up, integrated so nothing jumps
   });
-
-  let spin = 0, mx = 0;
   canvas.addEventListener("pointermove", e => { const r = canvas.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; });
 
-  const tick = (t) => {
-    spin *= .96;
+  let tx = 0;
+  const tick = (t, dt) => {
+    boost *= Math.pow(.25, dt);
+    phase += dt * (1 + boost);
     ribbons.forEach((m, k) => {
       const pos = m.geometry.attributes.position, b = m.userData.base;
       const ph = k * (Math.PI * 2 / 3);
       for (let i = 0; i < pos.count; i++) {
         const x = b[i * 3], y = b[i * 3 + 1];
-        const a = x * .75 + t * (1.1 + spin) + ph;
-        const R = .62 + Math.sin(x * .3 + t) * .08;
-        const cy = Math.sin(a) * R, cz = Math.cos(a) * R;
-        // twist the ribbon width around its own axis
+        const a = x * .7 + phase + ph;
+        const R = .6 + Math.sin(x * .3 + phase * .6) * .07;
         const tw = a + Math.PI / 2;
-        pos.setXYZ(i, x, cy + Math.cos(tw) * y + Math.sin(x * .25 + t * .5) * .5, cz + Math.sin(tw) * y);
+        pos.setXYZ(i, x, Math.sin(a) * R + Math.cos(tw) * y + Math.sin(x * .25 + phase * .4) * .4, Math.cos(a) * R + Math.sin(tw) * y);
       }
       pos.needsUpdate = true;
       m.geometry.computeVertexNormals();
     });
-    scene.rotation.z = -.12 + mx * .2;
-    scene.rotation.y = mx * .5;
+    tx += (mx - tx) * .05;
+    scene.rotation.z = -.1 + tx * .15;
+    scene.rotation.y = tx * .35;
   };
   tick.scene = scene;
   loop(canvas, renderer, camera, tick);
